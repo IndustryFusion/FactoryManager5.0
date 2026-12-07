@@ -23,9 +23,6 @@ const nextConfig = {
       defaultLocale: 'en',
       localeDetection: false
     },
-    eslint: {
-        ignoreDuringBuilds: true,
-    },
     typescript: {
         // !! WARN !!
         // Dangerously allow production builds to successfully complete even if
