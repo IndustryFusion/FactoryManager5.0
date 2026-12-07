@@ -17,7 +17,7 @@
 import { Injectable, NotFoundException, HttpException, HttpStatus, BadRequestException } from '@nestjs/common';
 import axios from 'axios';
 import * as YAML from 'js-yaml';
-import { Onboarding } from '../schemas/onboarding.schema';
+import { Onboarding, OnboardingSchema } from '../schemas/onboarding.schema';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { OnboardingDto } from './dto/onboarding.dto';
@@ -25,6 +25,50 @@ import { transformsProblem } from './transforms.validate';
 
 import { upstreamMessage } from '../../utils/upstream-error';
 import { requireString } from '../../utils/mongo-input';
+// Fields a PATCH may set: the schema's own, without Mongo's _id and __v.
+const UPDATABLE_FIELDS = new Set(Object.keys(OnboardingSchema.paths).filter((k) => k !== '_id' && k !== '__v'));
+const OBJECT_FIELDS = new Set(['app_config', 'secondary_app_config']);
+
+function hasOperatorKey(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(hasOperatorKey);
+  if (value !== null && typeof value === 'object') {
+    return Object.entries(value).some(([k, v]) => k.startsWith('$') || hasOperatorKey(v));
+  }
+  return false;
+}
+
+/**
+ * The update document for a PATCH. Before, the request body went into `$set`
+ * as it came, so a client could write any field, including keys that Mongo
+ * reads as operators or dotted paths. Now only schema fields are copied;
+ * `_id`, `__v` and unknown keys are dropped (the frontend sends the whole
+ * record back), and `null` still clears a field.
+ */
+export function onboardingUpdate(id: string, data: unknown): Record<string, unknown> {
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    throw new BadRequestException('The update must be a JSON object');
+  }
+  const update: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(data)) {
+    if (!UPDATABLE_FIELDS.has(key)) continue;
+    if (key === 'device_id' && value !== id) {
+      throw new BadRequestException('device_id cannot be changed');
+    }
+    if (OBJECT_FIELDS.has(key)) {
+      if (value !== null && (typeof value !== 'object' || Array.isArray(value))) {
+        throw new BadRequestException(`${key} must be an object or null`);
+      }
+      if (hasOperatorKey(value)) {
+        throw new BadRequestException(`${key} must not contain keys starting with $`);
+      }
+    } else if (value !== null && typeof value === 'object') {
+      throw new BadRequestException(`${key} must be a plain value`);
+    }
+    update[key] = value;
+  }
+  return update;
+}
+
 @Injectable()
 export class OnboardingAssetService {
 
@@ -91,14 +135,16 @@ export class OnboardingAssetService {
   async update(id: string, data: OnboardingDto) {
     try {
       this.checkTransforms(data);
-      const onbaordDevice = await this.onboardingModel.findOne({ device_id: requireString(id, 'id') }).exec();
+      const deviceId = requireString(id, 'id');
+      const update = onboardingUpdate(deviceId, data);
+      const onbaordDevice = await this.onboardingModel.findOne({ device_id: deviceId }).exec();
       if (!onbaordDevice) {
         throw new NotFoundException(`Device with id ${id} not found`);
       }
 
-      const updatedDevice = await this.onboardingModel.findOneAndUpdate(
-        { device_id: id },
-        { $set: data }
+      await this.onboardingModel.findOneAndUpdate(
+        { device_id: deviceId },
+        { $set: update }
       ).exec();
 
       return {
