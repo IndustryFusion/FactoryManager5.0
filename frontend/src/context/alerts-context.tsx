@@ -69,6 +69,13 @@ export const AlertsProvider = ({ children }: { children: ReactNode }) => {
   // Avoids a "toast storm": when the backend is down every poll would otherwise
   // raise the same notification every 30 seconds.
   const reportedRef = useRef(false);
+  // Read through a ref so that refresh, and with it the polling effect, stays
+  // the same across renders. On a page without the "toast" translations
+  // react-i18next returns a new t on every render; with t as a dependency each
+  // render restarted the poll and refreshed at once, which set state and
+  // rendered again: /jobs and /alerts were requested in a tight loop.
+  const tRef = useRef(t);
+  tRef.current = t;
 
   const fetchAssetData = useCallback(async (assetId: string) => {
     try {
@@ -102,12 +109,12 @@ export const AlertsProvider = ({ children }: { children: ReactNode }) => {
       logHandledError("Error loading alerts", err);
       if (!reportedRef.current) {
         reportedRef.current = true;
-        notifyError(t("toast:error"), err, t("toast:load_alert_data_failed"));
+        notifyError(tRef.current("toast:error"), err, tRef.current("toast:load_alert_data_failed"));
       }
     } finally {
       setLoading(false);
     }
-  }, [fetchAssetData, t]);
+  }, [fetchAssetData]);
 
   useEffect(() => {
     refresh();
