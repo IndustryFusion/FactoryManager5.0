@@ -62,7 +62,7 @@ export class UrnHolderService {
     const holder = await this.holders.findOneAndUpdate(
       { key: SHOP_FLOOR_COUNTER },
       { $inc: { lastNumber: 1 }, $setOnInsert: { width: DEFAULT_WIDTH } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
     return shopFloorUrn(holder.lastNumber, holder.width ?? DEFAULT_WIDTH);
   }
@@ -78,7 +78,7 @@ export class UrnHolderService {
     const holder = await this.holders.findOneAndUpdate(
       { key: GLOBAL_ALLOCATED_ASSETS },
       { $set: { assets } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
     return holder.assets ?? [];
   }
@@ -94,7 +94,7 @@ export class UrnHolderService {
     const holder = await this.holders.findOneAndUpdate(
       { key: factoryAllocatedAssetsKey(factoryId) },
       { $set: { assets } },
-      { new: true, upsert: true },
+      { returnDocument: 'after', upsert: true },
     );
     return holder.assets ?? [];
   }

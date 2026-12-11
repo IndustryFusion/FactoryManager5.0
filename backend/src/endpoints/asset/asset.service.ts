@@ -802,7 +802,8 @@ export class AssetService {
                       }
                     }
                   }
-                ]
+                ],
+                { updatePipeline: true }
               )
             }
             await this.factoryPdtCacheService.updateFactoryAndShopFloor({assetIds: assetIds, factory_site: assetCacheData[0].factory_site, shop_floor: assetCacheData[0].shop_floor});

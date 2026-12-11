@@ -29,7 +29,8 @@ export class FactoryPdtCacheService implements OnModuleInit {
               $cond: [{ $in: ["$product_image", ["NULL", ""]] }, [], ["$product_image"]]
             }
           }
-        }]
+        }],
+        { updatePipeline: true }
       );
       if (result.modifiedCount > 0) {
         console.log(`Migration: converted 'product_image' to a list on ${result.modifiedCount} cached product(s)`);
@@ -95,6 +96,7 @@ export class FactoryPdtCacheService implements OnModuleInit {
             },
           },
         ],
+        { updatePipeline: true },
       );
     } catch (err) {
       if (err instanceof HttpException) {
@@ -127,7 +129,8 @@ export class FactoryPdtCacheService implements OnModuleInit {
               }
             }
           }
-        ]
+        ],
+        { updatePipeline: true }
       )
     } catch(err) {
       if (err instanceof HttpException) {

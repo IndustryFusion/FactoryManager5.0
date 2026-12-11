@@ -80,10 +80,10 @@ export class FactoryPdtCache extends Document {
     factory_site: string;
 
     @Prop({ type: Array, default: []})
-    shop_floor: [];
+    shop_floor: string[];
 
     @Prop({ type: Array, default: []})
-    product_line: [];
+    product_line: string[];
   
     @Prop({ type: Array, default: []})
     report: [];
