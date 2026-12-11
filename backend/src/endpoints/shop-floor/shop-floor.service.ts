@@ -476,7 +476,8 @@ export class ShopFloorService {
                       }
                     }
                   }
-                ]
+                ],
+                { updatePipeline: true }
               )
             }
             await this.factoryPdtCacheService.updateFactoryAndShopFloor({assetIds: shopFloorobj[key], factory_site: factoryId, shop_floor: key});
@@ -519,7 +520,8 @@ export class ShopFloorService {
                         }
                       }
                     }
-                  ]
+                  ],
+                  { updatePipeline: true }
                 )
               }
               await this.factoryPdtCacheService.updateFactoryAndShopFloor({assetIds: shopFloorobj[key], factory_site: factoryId, shop_floor: key});
