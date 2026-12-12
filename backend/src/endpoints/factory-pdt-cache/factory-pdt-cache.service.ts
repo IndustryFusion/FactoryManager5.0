@@ -8,6 +8,7 @@ import { Model } from 'mongoose';
 import { FactoryPdtCache } from '../schemas/factory-pdt-cache.schema';
 
 import { upstreamMessage } from '../../utils/upstream-error';
+import { productImageNeedsRepair, repairProductImagePipeline } from '../../utils/image-list';
 @Injectable()
 export class FactoryPdtCacheService implements OnModuleInit {
   private readonly logger = new Logger(FactoryPdtCacheService.name);
@@ -19,21 +20,18 @@ export class FactoryPdtCacheService implements OnModuleInit {
 
   async onModuleInit() {
     try {
-      // Backfill product_image for rows cached while it was a single string. IFX now sends
-      // a list, so "NULL"/"" become [] and any other string s becomes [s].
+      // Repair product_image into a clean flat list of URLs. Rows cached while it was a
+      // single string become a list ("NULL"/"" become []), and rows an earlier version
+      // of this migration wrapped into a list inside a list are flattened back. Only
+      // rows that need it are touched, so running this on every start - and twice, as
+      // this service is provided by both AppModule and FactoryPdtCacheModule - is safe.
       const result = await this.factoryPdtCacheModel.updateMany(
-        { product_image: { $type: 'string' } },
-        [{
-          $set: {
-            product_image: {
-              $cond: [{ $in: ["$product_image", ["NULL", ""]] }, [], ["$product_image"]]
-            }
-          }
-        }],
-        { updatePipeline: true }
+        productImageNeedsRepair,
+        repairProductImagePipeline,
+        { updatePipeline: true },
       );
       if (result.modifiedCount > 0) {
-        console.log(`Migration: converted 'product_image' to a list on ${result.modifiedCount} cached product(s)`);
+        console.log(`Migration: repaired 'product_image' on ${result.modifiedCount} cached product(s)`);
       }
     } catch (error) {
       console.error('Error during factory-pdt-cache product_image migration:', error);
