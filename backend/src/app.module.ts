@@ -77,10 +77,7 @@ import { Onboarding, OnboardingSchema } from './endpoints/schemas/onboarding.sch
 import { FactoryPdtCache, FactoryPdtCacheSchema } from './endpoints/schemas/factory-pdt-cache.schema';
 import { FactoryPdtCacheController } from './endpoints/factory-pdt-cache/factory-pdt-cache.controller';
 import { FactoryPdtCacheService } from './endpoints/factory-pdt-cache/factory-pdt-cache.service';
-import { FlinkDeployController } from './endpoints/flink-deploy/flink-deploy.controller';
-import { FlinkDeployService } from './endpoints/flink-deploy/flink-deploy.service';
 import { AssetModule } from './endpoints/asset/asset.module';
-import { FlinkJob, FlinkJobSchema } from './endpoints/schemas/flink-job.schema';
 import { UrnHolder, UrnHolderSchema } from './endpoints/schemas/urn-holder.schema';
 import { UrnHolderService } from './endpoints/urn-holder/urn-holder.service';
 import { CompanyController } from './endpoints/company/company.controller';
@@ -101,7 +98,6 @@ const mongoURIFactory = process.env.MONGO_URL_FACTORY_DB;
     MongooseModule.forFeature([
       { name: FactorySite.name, schema: FactorySiteSchema },
       { name: FactoryPdtCache.name, schema: FactoryPdtCacheSchema },
-      { name: FlinkJob.name, schema: FlinkJobSchema },
       { name: UrnHolder.name, schema: UrnHolderSchema }
     ]),
     MongooseModule.forFeature([
@@ -137,7 +133,6 @@ const mongoURIFactory = process.env.MONGO_URL_FACTORY_DB;
     CertificateController,
     ContractController,
     FactoryPdtCacheController,
-    FlinkDeployController,
     CompanyController
   ],
   providers: [
@@ -180,7 +175,6 @@ const mongoURIFactory = process.env.MONGO_URL_FACTORY_DB;
     CertificateService,
     ContractService,
     FactoryPdtCacheService,
-    FlinkDeployService,
     CompanyService,
     UrnHolderService
   ]

@@ -83,7 +83,6 @@ import CustomRelationNode from "./custom-relation-node";
 import CustomFactoryNode from "./factory-node";
 import CustomShopFloorNode from "./shop-floor-node";
 import GroupNode from "./group-node";
-import { uploadValidationFiles } from "@/utility/flink-util";
 import { getAccessGroup } from '@/utility/indexed-db';
 
 import { notifyError } from "@/utility/global-toast";
@@ -2398,35 +2397,6 @@ const FlowEditor: React.FC<
     return base;
   };
 
-  const fileRef = useRef<HTMLInputElement>(null);
-  const openPicker = () => fileRef.current?.click();
-
-  const onFilesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    if (files.length) handleValidationUpload(files); // pass an array<File>
-  };
-
-  const handleValidationUpload = (files: File[]) => {
-    if (files.length === 0) {
-      toast.current?.show({ severity: "warn", summary: t('reactflow:noFileSelected'), life: 2000 });
-      return;
-    }
-
-    // call the backend upload function
-    const deployRes = uploadValidationFiles(files);
-    deployRes.then(res => {
-      if (res.status) {
-        toast.current?.show({ severity: "success", summary: t('reactflow:jobRunningSuccessfully'), detail: res.jobId, life: 5000 });
-      } else {
-        toast.current?.show({ severity: "error", summary: t('reactflow:uploadFailed'), detail: res.message, life: 4000 });
-      }
-    }).catch(err => {
-      console.error("Upload error:", err);
-      toast.current?.show({ severity: "error", summary: t('reactflow:uploadError'), detail: err.message || String(err), life: 4000 });
-    });
-  }
-
-
   const productionLineFromContainer = (containerId: string): string | null => {
     const urn = urnFromSubflowContainerId(containerId);
     const anchor = nodes.find(n =>
@@ -2740,25 +2710,6 @@ const FlowEditor: React.FC<
                   tooltipOptions={{ position: "bottom", showOnDisabled: true, disabled: accessgroupIndexDb?.access_group.create === true }}
                 >
                   <img src="/factory-flow-buttons/grid-view.svg" alt="" />
-                </Button>
-              </span>
-              <span className="rf-tip" data-pr-tooltip={t('reactflow:uploadValidationFiles')}>
-                <input
-                  ref={fileRef}
-                  type="file"
-                  multiple
-                  onChange={onFilesChange}
-                  style={{ display: "none" }}
-                />
-                <Button 
-                  aria-label={t('reactflow:uploadValidationFiles')} 
-                  className="rf-btn" 
-                  onClick={openPicker}
-                  disabled={!accessgroupIndexDb?.access_group?.create}
-                  tooltip={t("overview:access_permission")}
-                  tooltipOptions={{ position: "bottom", showOnDisabled: true, disabled: accessgroupIndexDb?.access_group.create === true }}
-                >
-                  <img src="/factory-flow-buttons/upload-icon.svg" alt="" />
                 </Button>
               </span>
             </div>

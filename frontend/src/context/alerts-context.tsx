@@ -1,9 +1,9 @@
 //
-// Single source of truth for Alerta alerts + Flink jobs.
+// Single source of truth for Alerta alerts.
 //
 // The bell in the navbar used to own this state privately. The dashboard's
 // "Today's Notifications" card now shows the same alerts, and having it fetch
-// independently would mean two 30s pollers hitting /alerts and /jobs — double
+// independently would mean two 30s pollers hitting /alerts — double
 // the load, and two copies of the data that can drift out of sync, so the badge
 // count and the dashboard list could disagree. One provider, one interval.
 //
@@ -14,7 +14,6 @@ import axios from "axios";
 import api from "@/utility/jwt";
 import { useTranslation } from "next-i18next";
 import { getAlerts } from "@/components/alert/alert-service";
-import { getJobs, Job } from "@/components/alert/job-service";
 import { Asset } from "@/types/asset-types";
 import type { Alerts as Alert } from "@/components/alert/alert-details";
 import { notifyError } from "@/utility/global-toast";
@@ -30,10 +29,8 @@ export type { Alerts as Alert } from "@/components/alert/alert-details";
 
 interface AlertsContextValue {
   alerts: Alert[];
-  jobs: Job[];
   assetData: any[];
   alertsCount: number;
-  jobsCount: number;
   loading: boolean;
   error: unknown | null;
   refresh: () => Promise<void>;
@@ -62,7 +59,6 @@ const mapBackendDataToAssetState = (backendData: Asset) => {
 export const AlertsProvider = ({ children }: { children: ReactNode }) => {
   const { t } = useTranslation(["toast"]);
   const [alerts, setAlerts] = useState<Alert[]>([]);
-  const [jobs, setJobs] = useState<Job[]>([]);
   const [assetData, setAssetData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown | null>(null);
@@ -73,7 +69,7 @@ export const AlertsProvider = ({ children }: { children: ReactNode }) => {
   // the same across renders. On a page without the "toast" translations
   // react-i18next returns a new t on every render; with t as a dependency each
   // render restarted the poll and refreshed at once, which set state and
-  // rendered again: /jobs and /alerts were requested in a tight loop.
+  // rendered again: /alerts was requested in a tight loop.
   const tRef = useRef(t);
   tRef.current = t;
 
@@ -92,9 +88,8 @@ export const AlertsProvider = ({ children }: { children: ReactNode }) => {
 
   const refresh = useCallback(async () => {
     try {
-      const [jobResponse, alertResponse] = await Promise.all([getJobs(), getAlerts()]);
+      const alertResponse = await getAlerts();
       const nextAlerts: Alert[] = alertResponse?.alerts ?? [];
-      setJobs(jobResponse?.jobs ?? []);
       setAlerts(nextAlerts);
       // Only machine alerts name an asset (an urn: id). Platform alerts, which
       // the PDT's own services raise, name a service ("mqtt-bridge") that is no
@@ -124,12 +119,11 @@ export const AlertsProvider = ({ children }: { children: ReactNode }) => {
 
   const value = useMemo<AlertsContextValue>(
     () => ({
-      alerts, jobs, assetData,
+      alerts, assetData,
       alertsCount: alerts.length,
-      jobsCount: jobs.length,
       loading, error, refresh,
     }),
-    [alerts, jobs, assetData, loading, error, refresh],
+    [alerts, assetData, loading, error, refresh],
   );
 
   return <AlertsContext.Provider value={value}>{children}</AlertsContext.Provider>;

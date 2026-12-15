@@ -18,7 +18,6 @@ import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { CompactEncrypt } from 'jose';
 import { AuthGuard } from './auth.guard';
-import { TOKEN_IN_QUERY_KEY } from './token-in-query.decorator';
 
 /**
  * This installation belongs to one company, and nobody else may sign in to
@@ -86,7 +85,7 @@ const contextForOneRequest = (token: string) => {
 /** Says "not public", which is the case for every route under test here. */
 const reflector = { getAllAndOverride: () => false } as any;
 
-/** A request carrying its token in the query, as EventSource has to. */
+/** A request carrying its token in the query instead of the header. */
 const contextWithQueryToken = (token?: string) =>
   ({
     getType: () => 'http',
@@ -96,11 +95,6 @@ const contextWithQueryToken = (token?: string) =>
       getRequest: () => ({ headers: {}, query: token ? { token } : {} }),
     }),
   }) as any;
-
-/** Answers "not public, but this route may take its token from the query". */
-const streamReflector = {
-  getAllAndOverride: (key: string) => key === TOKEN_IN_QUERY_KEY,
-} as any;
 
 describe('AuthGuard company check', () => {
   beforeEach(() => {
@@ -156,23 +150,13 @@ describe('AuthGuard company check', () => {
     ).resolves.toBe(true);
   });
 
-  it('takes the token from the query only where the route allows it', async () => {
-    // EventSource cannot set a header, so the stream route reads ?token=.
+  it('never takes the token from the query', async () => {
+    // A credential in a URL reaches access logs, proxies and Referer. The one
+    // route that read ?token= (the Flink job log stream) is gone, so every
+    // route reads the Authorization header only.
     const token = await tokenFor(OURS);
     await expect(
-      new AuthGuard(streamReflector).canActivate(contextWithQueryToken(token)),
-    ).resolves.toBe(true);
-
-    // Every other route ignores the query and refuses: a credential in a URL
-    // is allowed exactly where it was allowed on purpose.
-    await expect(
       new AuthGuard(reflector).canActivate(contextWithQueryToken(token)),
-    ).rejects.toThrow(UnauthorizedException);
-
-    // And the route still needs a token — the decorator moves where the guard
-    // looks, it does not make the route public.
-    await expect(
-      new AuthGuard(streamReflector).canActivate(contextWithQueryToken()),
     ).rejects.toThrow(UnauthorizedException);
   });
 

@@ -25,9 +25,9 @@ import { notifyError } from "@/utility/global-toast";
 import { logHandledError } from "@/utility/log";
 import { useAlerts } from "@/context/alerts-context";
 const Alerts = () => {
-  // Alerts/jobs come from the shared provider so the bell badge and the
+  // Alerts come from the shared provider so the bell badge and the
   // dashboard's notification card always show the same data.
-  const { alerts, jobs, assetData, alertsCount, jobsCount, refresh } = useAlerts();
+  const { alerts, assetData, alertsCount, refresh } = useAlerts();
   const [isAlert, setIsAlert] = useState<boolean>(false);
   const [visible, setVisible] = useState<boolean>(false);
   const { t } = useTranslation(["navigation"]);
@@ -53,8 +53,7 @@ const Alerts = () => {
     fontSize: '0.2rem',
   };
 
-  // Calculate total count for badge (alerts + jobs)
-  const totalCount = alertsCount + jobsCount;
+  const totalCount = alertsCount;
 
   return (
     <>
@@ -82,9 +81,7 @@ const Alerts = () => {
       {isAlert &&
         <AlertDetails
           alertsCount={alertsCount}
-          jobsCount={jobsCount}
           alerts={alerts}
-          jobs={jobs}
           visible={visible}
           setVisible={setVisible}
           assetData={assetData}
