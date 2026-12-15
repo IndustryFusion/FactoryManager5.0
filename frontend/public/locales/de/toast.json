@@ -69,7 +69,6 @@
     "load_allocated_failed": "Zugewiesene Anlagen konnten nicht geladen werden.",
     "upload_file_failed": "Die Datei konnte nicht hochgeladen werden.",
     "save_factory_failed": "Die Fabrik konnte nicht gespeichert werden.",
-    "load_job_logs_failed": "Job-Protokolle konnten nicht geladen werden.",
     "acknowledge_alert_failed": "Die Warnung konnte nicht bestätigt werden.",
     "load_alert_data_failed": "Warnungsdaten konnten nicht geladen werden.",
     "invalid_yaml_format": "Ungültiges YAML: Formatierung nicht möglich",

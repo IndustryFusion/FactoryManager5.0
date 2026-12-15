@@ -69,7 +69,6 @@
     "load_allocated_failed": "Could not load allocated assets.",
     "upload_file_failed": "Could not upload the file.",
     "save_factory_failed": "Could not save the factory.",
-    "load_job_logs_failed": "Could not load job logs.",
     "acknowledge_alert_failed": "Could not acknowledge the alert.",
     "load_alert_data_failed": "Could not load alert data.",
     "invalid_yaml_format": "Invalid YAML: Unable to format",

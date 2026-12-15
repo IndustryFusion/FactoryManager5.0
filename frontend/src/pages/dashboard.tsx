@@ -71,7 +71,7 @@ const DashboardPage: React.FC = () => {
     const avatarLetter =  (userName ?? "").trim().charAt(0).toUpperCase() || "";
     const [activityInterval, setActivityInterval] = useState<string>("10-days");
     // Same data the navbar bell shows — one shared poller, so the two never disagree.
-    const { alerts, jobs, assetData, alertsCount, jobsCount, loading: alertsLoading, error: alertsError, refresh: refreshAlerts } = useAlerts();
+    const { alerts, assetData, alertsCount, loading: alertsLoading, error: alertsError, refresh: refreshAlerts } = useAlerts();
     const todaysAlerts = useTodaysAlerts();
     const [alertsDialogVisible, setAlertsDialogVisible] = useState<boolean>(false);
 
@@ -146,9 +146,7 @@ const DashboardPage: React.FC = () => {
             {alertsDialogVisible && (
                 <AlertDetails
                     alertsCount={alertsCount}
-                    jobsCount={jobsCount}
                     alerts={alerts}
-                    jobs={jobs}
                     visible={alertsDialogVisible}
                     setVisible={setAlertsDialogVisible}
                     assetData={assetData}
