@@ -24,7 +24,7 @@ Third-party files in this repository.
 
 ## Packages
 
-444 packages. The last column leads to the texts.
+446 packages. The last column leads to the texts.
 
 | Package | Version | Type | License | Texts |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ Third-party files in this repository.
 | [@borewit/text-codec](https://www.npmjs.com/package/@borewit/text-codec/v/0.2.3) | 0.2.3 | npm | MIT | [1818fe87bc](#text-1818fe87bc) |
 | [@dagrejs/dagre](https://www.npmjs.com/package/@dagrejs/dagre/v/1.1.8) | 1.1.8 | npm | MIT | [e691100a26](#text-e691100a26) |
 | [@dagrejs/graphlib](https://www.npmjs.com/package/@dagrejs/graphlib/v/2.2.4) | 2.2.4 | npm | MIT | [e691100a26](#text-e691100a26) |
+| [@emnapi/runtime](https://www.npmjs.com/package/@emnapi/runtime/v/1.11.3) | 1.11.3 | npm | MIT | [2617055b4a](#text-2617055b4a) |
 | [@emotion/babel-plugin](https://www.npmjs.com/package/@emotion/babel-plugin/v/11.13.5) | 11.13.5 | npm | MIT | [a8cda4cf0a](#text-a8cda4cf0a) |
 | [@emotion/cache](https://www.npmjs.com/package/@emotion/cache/v/11.14.0) | 11.14.0 | npm | MIT | [a8cda4cf0a](#text-a8cda4cf0a) |
 | [@emotion/hash](https://www.npmjs.com/package/@emotion/hash/v/0.9.2) | 0.9.2 | npm | MIT | [a8cda4cf0a](#text-a8cda4cf0a) |
@@ -61,8 +62,9 @@ Third-party files in this repository.
 | [@fortawesome/free-solid-svg-icons](https://www.npmjs.com/package/@fortawesome/free-solid-svg-icons/v/6.7.2) | 6.7.2 | npm | (CC-BY-4.0 AND MIT) | [6268e36f7d](#text-6268e36f7d) |
 | [@fortawesome/react-fontawesome](https://www.npmjs.com/package/@fortawesome/react-fontawesome/v/0.2.6) | 0.2.6 | npm | MIT | [2c07cfe7ba](#text-2c07cfe7ba) |
 | [@img/colour](https://www.npmjs.com/package/@img/colour/v/1.1.0) | 1.1.0 | npm | MIT | [33e6b7a717](#text-33e6b7a717) |
-| [@img/sharp-libvips-linux-x64](https://www.npmjs.com/package/@img/sharp-libvips-linux-x64/v/1.3.5) | 1.3.5 | npm | LGPL-3.0-or-later | none in the package |
+| [@img/sharp-libvips-linux-x64](https://www.npmjs.com/package/@img/sharp-libvips-linux-x64/v/1.3.5) | 1.3.5 | npm | LGPL-3.0-or-later | none in the package; general text: [LGPL-3.0-or-later](https://spdx.org/licenses/LGPL-3.0-or-later.html) |
 | [@img/sharp-linux-x64](https://www.npmjs.com/package/@img/sharp-linux-x64/v/0.35.6) | 0.35.6 | npm | Apache-2.0 | [d2439f4733](#text-d2439f4733) |
+| [@img/sharp-wasm32](https://www.npmjs.com/package/@img/sharp-wasm32/v/0.35.6) | 0.35.6 | npm | Apache-2.0 AND LGPL-3.0-or-later AND MIT | [d2439f4733](#text-d2439f4733) |
 | [@ioredis/commands](https://www.npmjs.com/package/@ioredis/commands/v/1.10.0) | 1.10.0 | npm | MIT | [4506b52f0a](#text-4506b52f0a) |
 | [@jridgewell/gen-mapping](https://www.npmjs.com/package/@jridgewell/gen-mapping/v/0.3.13) | 0.3.13 | npm | MIT | [acb519d795](#text-acb519d795) |
 | [@jridgewell/resolve-uri](https://www.npmjs.com/package/@jridgewell/resolve-uri/v/3.1.2) | 3.1.2 | npm | MIT | [a1d3b9164c](#text-a1d3b9164c) |
@@ -96,7 +98,7 @@ Third-party files in this repository.
 | [@standard-schema/utils](https://www.npmjs.com/package/@standard-schema/utils/v/0.3.0) | 0.3.0 | npm | MIT | [2a54a05aa5](#text-2a54a05aa5) |
 | [@swc/helpers](https://www.npmjs.com/package/@swc/helpers/v/0.5.24) | 0.5.24 | npm | Apache-2.0 | [776bc13b5f](#text-776bc13b5f) |
 | [@tokenizer/inflate](https://www.npmjs.com/package/@tokenizer/inflate/v/0.4.1) | 0.4.1 | npm | MIT | [5b0fa75904](#text-5b0fa75904) |
-| [@tokenizer/token](https://www.npmjs.com/package/@tokenizer/token/v/0.3.0) | 0.3.0 | npm | MIT | none in the package |
+| [@tokenizer/token](https://www.npmjs.com/package/@tokenizer/token/v/0.3.0) | 0.3.0 | npm | MIT | [354e5a0ede](#text-354e5a0ede) |
 | [@types/cors](https://www.npmjs.com/package/@types/cors/v/2.8.19) | 2.8.19 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/d3](https://www.npmjs.com/package/@types/d3/v/7.4.3) | 7.4.3 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/d3-array](https://www.npmjs.com/package/@types/d3-array/v/3.2.2) | 3.2.2 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
@@ -133,7 +135,7 @@ Third-party files in this repository.
 | [@types/hammerjs](https://www.npmjs.com/package/@types/hammerjs/v/2.0.46) | 2.0.46 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/hoist-non-react-statics](https://www.npmjs.com/package/@types/hoist-non-react-statics/v/3.3.7) | 3.3.7 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/luxon](https://www.npmjs.com/package/@types/luxon/v/3.7.6) | 3.7.6 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
-| [@types/moment](https://www.npmjs.com/package/@types/moment/v/2.13.0) | 2.13.0 | npm | MIT | none in the package |
+| [@types/moment](https://www.npmjs.com/package/@types/moment/v/2.13.0) | 2.13.0 | npm | MIT | none in the package; general text: [MIT](https://spdx.org/licenses/MIT.html) |
 | [@types/node](https://www.npmjs.com/package/@types/node/v/20.19.43) | 20.19.43 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/parse-json](https://www.npmjs.com/package/@types/parse-json/v/4.0.2) | 4.0.2 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [@types/react-transition-group](https://www.npmjs.com/package/@types/react-transition-group/v/4.4.12) | 4.4.12 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
@@ -144,7 +146,7 @@ Third-party files in this repository.
 | [@types/ws](https://www.npmjs.com/package/@types/ws/v/8.18.1) | 8.18.1 | npm | MIT | [1f17794ed0](#text-1f17794ed0) |
 | [accepts](https://www.npmjs.com/package/accepts/v/1.3.8) | 1.3.8 | npm | MIT | [167b1b8a28](#text-167b1b8a28) |
 | [accepts](https://www.npmjs.com/package/accepts/v/2.0.0) | 2.0.0 | npm | MIT | [167b1b8a28](#text-167b1b8a28) |
-| [agent-base](https://www.npmjs.com/package/agent-base/v/6.0.2) | 6.0.2 | npm | MIT | none in the package |
+| [agent-base](https://www.npmjs.com/package/agent-base/v/6.0.2) | 6.0.2 | npm | MIT | none in the package; general text: [MIT](https://spdx.org/licenses/MIT.html) |
 | [append-field](https://www.npmjs.com/package/append-field/v/1.0.0) | 1.0.0 | npm | MIT | [72a25b4380](#text-72a25b4380) |
 | [argparse](https://www.npmjs.com/package/argparse/v/2.0.1) | 2.0.1 | npm | Python-2.0 | [7d25771042](#text-7d25771042) |
 | [asynckit](https://www.npmjs.com/package/asynckit/v/0.4.0) | 0.4.0 | npm | MIT | [5e8d8ec05a](#text-5e8d8ec05a) |
@@ -174,7 +176,7 @@ Third-party files in this repository.
 | [class-transformer](https://www.npmjs.com/package/class-transformer/v/0.5.1) | 0.5.1 | npm | MIT | [1bfae6ed10](#text-1bfae6ed10) |
 | [class-validator](https://www.npmjs.com/package/class-validator/v/0.15.1) | 0.15.1 | npm | MIT | [1bfae6ed10](#text-1bfae6ed10) |
 | [classcat](https://www.npmjs.com/package/classcat/v/5.0.5) | 5.0.5 | npm | MIT | [15915712f1](#text-15915712f1) |
-| [client-only](https://www.npmjs.com/package/client-only/v/0.0.1) | 0.0.1 | npm | MIT | none in the package |
+| [client-only](https://www.npmjs.com/package/client-only/v/0.0.1) | 0.0.1 | npm | MIT | none in the package; general text: [MIT](https://spdx.org/licenses/MIT.html) |
 | [cluster-key-slot](https://www.npmjs.com/package/cluster-key-slot/v/1.1.1) | 1.1.1 | npm | Apache-2.0 | [cade9ca246](#text-cade9ca246) |
 | [combined-stream](https://www.npmjs.com/package/combined-stream/v/1.0.8) | 1.0.8 | npm | MIT | [3bff9193e5](#text-3bff9193e5) |
 | [content-disposition](https://www.npmjs.com/package/content-disposition/v/1.1.0) | 1.1.0 | npm | MIT | [27ae2f0c0e](#text-27ae2f0c0e) |
@@ -185,8 +187,8 @@ Third-party files in this repository.
 | [cookie](https://www.npmjs.com/package/cookie/v/0.7.2) | 0.7.2 | npm | MIT | [fb8efe7d38](#text-fb8efe7d38) |
 | [cookie](https://www.npmjs.com/package/cookie/v/1.1.1) | 1.1.1 | npm | MIT | [fb8efe7d38](#text-fb8efe7d38) |
 | [cookie-parser](https://www.npmjs.com/package/cookie-parser/v/1.4.7) | 1.4.7 | npm | MIT | [5485e4694d](#text-5485e4694d) |
-| [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.0.6) | 1.0.6 | npm | MIT | none in the package |
-| [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.0.7) | 1.0.7 | npm | MIT | none in the package |
+| [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.0.6) | 1.0.6 | npm | MIT | [2a5628ec80](#text-2a5628ec80) |
+| [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.0.7) | 1.0.7 | npm | MIT | [2a5628ec80](#text-2a5628ec80) |
 | [cookie-signature](https://www.npmjs.com/package/cookie-signature/v/1.2.2) | 1.2.2 | npm | MIT | [93fe627e54](#text-93fe627e54) |
 | [core-js](https://www.npmjs.com/package/core-js/v/3.47.0) | 3.47.0 | npm | MIT | [7be473ff32](#text-7be473ff32) |
 | [cors](https://www.npmjs.com/package/cors/v/2.8.6) | 2.8.6 | npm | MIT | [2821e3501d](#text-2821e3501d) |
@@ -245,7 +247,7 @@ Third-party files in this repository.
 | [follow-redirects](https://www.npmjs.com/package/follow-redirects/v/1.16.3) | 1.16.3 | npm | MIT | [53c5b32d73](#text-53c5b32d73) |
 | [for-each](https://www.npmjs.com/package/for-each/v/0.3.3) | 0.3.3 | npm | MIT | [d8a8d60a91](#text-d8a8d60a91) |
 | [form-data](https://www.npmjs.com/package/form-data/v/4.0.6) | 4.0.6 | npm | MIT | [de87a8da34](#text-de87a8da34) |
-| [formik](https://www.npmjs.com/package/formik/v/2.4.9) | 2.4.9 | npm | Apache-2.0 | none in the package |
+| [formik](https://www.npmjs.com/package/formik/v/2.4.9) | 2.4.9 | npm | Apache-2.0 | none in the package; general text: [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | [forwarded](https://www.npmjs.com/package/forwarded/v/0.2.0) | 0.2.0 | npm | MIT | [27ae2f0c0e](#text-27ae2f0c0e) |
 | [framer-motion](https://www.npmjs.com/package/framer-motion/v/12.43.0) | 12.43.0 | npm | MIT | [9289130f3a](#text-9289130f3a) |
 | [fresh](https://www.npmjs.com/package/fresh/v/2.0.0) | 2.0.0 | npm | MIT | [73d680a835](#text-73d680a835) |
@@ -259,10 +261,10 @@ Third-party files in this repository.
 | [has-tostringtag](https://www.npmjs.com/package/has-tostringtag/v/1.0.2) | 1.0.2 | npm | MIT | [659890c362](#text-659890c362) |
 | [hasown](https://www.npmjs.com/package/hasown/v/2.0.4) | 2.0.4 | npm | MIT | [0dd525732c](#text-0dd525732c) |
 | [hoist-non-react-statics](https://www.npmjs.com/package/hoist-non-react-statics/v/3.3.2) | 3.3.2 | npm | BSD-3-Clause | [6f4190a08c](#text-6f4190a08c) |
-| [html-parse-stringify](https://www.npmjs.com/package/html-parse-stringify/v/3.0.1) | 3.0.1 | npm | MIT | none in the package |
+| [html-parse-stringify](https://www.npmjs.com/package/html-parse-stringify/v/3.0.1) | 3.0.1 | npm | MIT | none in the package; general text: [MIT](https://spdx.org/licenses/MIT.html) |
 | [html2canvas](https://www.npmjs.com/package/html2canvas/v/1.4.1) | 1.4.1 | npm | MIT | [80092c14a4](#text-80092c14a4) |
 | [http-errors](https://www.npmjs.com/package/http-errors/v/2.0.1) | 2.0.1 | npm | MIT | [c3d9ee39f8](#text-c3d9ee39f8) |
-| [https-proxy-agent](https://www.npmjs.com/package/https-proxy-agent/v/5.0.1) | 5.0.1 | npm | MIT | none in the package |
+| [https-proxy-agent](https://www.npmjs.com/package/https-proxy-agent/v/5.0.1) | 5.0.1 | npm | MIT | none in the package; general text: [MIT](https://spdx.org/licenses/MIT.html) |
 | [i18next](https://www.npmjs.com/package/i18next/v/27.2.11) | 27.2.11 | npm | MIT | [9552c8cd9e](#text-9552c8cd9e) |
 | [i18next-fs-backend](https://www.npmjs.com/package/i18next-fs-backend/v/2.7.1) | 2.7.1 | npm | MIT | [e95a2293f4](#text-e95a2293f4) |
 | [iconv-lite](https://www.npmjs.com/package/iconv-lite/v/0.7.3) | 0.7.3 | npm | MIT | [2260abee78](#text-2260abee78) |
@@ -280,7 +282,7 @@ Third-party files in this repository.
 | [is-generator-function](https://www.npmjs.com/package/is-generator-function/v/1.0.10) | 1.0.10 | npm | MIT | [65c5c6347f](#text-65c5c6347f) |
 | [is-promise](https://www.npmjs.com/package/is-promise/v/4.0.0) | 4.0.0 | npm | MIT | [e79b682d38](#text-e79b682d38) |
 | [is-typed-array](https://www.npmjs.com/package/is-typed-array/v/1.1.13) | 1.1.13 | npm | MIT | [c36e6d5def](#text-c36e6d5def) |
-| [isarray](https://www.npmjs.com/package/isarray/v/1.0.0) | 1.0.0 | npm | MIT | none in the package |
+| [isarray](https://www.npmjs.com/package/isarray/v/1.0.0) | 1.0.0 | npm | MIT | [ce22d78fcb](#text-ce22d78fcb) |
 | [iterare](https://www.npmjs.com/package/iterare/v/1.2.1) | 1.2.1 | npm | ISC | [c850520557](#text-c850520557) |
 | [jmespath](https://www.npmjs.com/package/jmespath/v/0.16.0) | 0.16.0 | npm | Apache-2.0 | [6953876252](#text-6953876252) |
 | [jose](https://www.npmjs.com/package/jose/v/5.10.0) | 5.10.0 | npm | MIT | [376023a44f](#text-376023a44f) |
@@ -353,8 +355,8 @@ Third-party files in this repository.
 | [pg-int8](https://www.npmjs.com/package/pg-int8/v/1.0.1) | 1.0.1 | npm | ISC | [09b57360cf](#text-09b57360cf) |
 | [pg-pool](https://www.npmjs.com/package/pg-pool/v/3.14.0) | 3.14.0 | npm | MIT | [9ff6792f49](#text-9ff6792f49) |
 | [pg-protocol](https://www.npmjs.com/package/pg-protocol/v/1.16.1) | 1.16.1 | npm | MIT | [6467f888e6](#text-6467f888e6) |
-| [pg-types](https://www.npmjs.com/package/pg-types/v/2.2.0) | 2.2.0 | npm | MIT | none in the package |
-| [pgpass](https://www.npmjs.com/package/pgpass/v/1.0.5) | 1.0.5 | npm | MIT | none in the package |
+| [pg-types](https://www.npmjs.com/package/pg-types/v/2.2.0) | 2.2.0 | npm | MIT | [0dea3bd793](#text-0dea3bd793) |
+| [pgpass](https://www.npmjs.com/package/pgpass/v/1.0.5) | 1.0.5 | npm | MIT | [5a15ea07ca](#text-5a15ea07ca) |
 | [picocolors](https://www.npmjs.com/package/picocolors/v/1.1.1) | 1.1.1 | npm | ISC | [732f702af0](#text-732f702af0) |
 | [possible-typed-array-names](https://www.npmjs.com/package/possible-typed-array-names/v/1.0.0) | 1.0.0 | npm | MIT | [a11af00a65](#text-a11af00a65) |
 | [postcss](https://www.npmjs.com/package/postcss/v/8.5.23) | 8.5.23 | npm | MIT | [9914cf0acb](#text-9914cf0acb) |
@@ -419,7 +421,7 @@ Third-party files in this repository.
 | [side-channel-map](https://www.npmjs.com/package/side-channel-map/v/1.0.1) | 1.0.1 | npm | MIT | [a11af00a65](#text-a11af00a65) |
 | [side-channel-weakmap](https://www.npmjs.com/package/side-channel-weakmap/v/1.0.2) | 1.0.2 | npm | MIT | [15ec6fe1c5](#text-15ec6fe1c5) |
 | [sift](https://www.npmjs.com/package/sift/v/17.1.4) | 17.1.4 | npm | MIT | [1f8ff7ddad](#text-1f8ff7ddad) |
-| [size-sensor](https://www.npmjs.com/package/size-sensor/v/1.0.2) | 1.0.2 | npm | ISC | none in the package |
+| [size-sensor](https://www.npmjs.com/package/size-sensor/v/1.0.2) | 1.0.2 | npm | ISC | none in the package; general text: [ISC](https://spdx.org/licenses/ISC.html) |
 | [socket.io](https://www.npmjs.com/package/socket.io/v/4.8.3) | 4.8.3 | npm | MIT | [6d3afd14ca](#text-6d3afd14ca) |
 | [socket.io](https://www.npmjs.com/package/socket.io/v/4.8.4) | 4.8.4 | npm | MIT | [6d3afd14ca](#text-6d3afd14ca) |
 | [socket.io-adapter](https://www.npmjs.com/package/socket.io-adapter/v/2.5.9) | 2.5.9 | npm | MIT | [6d3afd14ca](#text-6d3afd14ca) |
@@ -570,6 +572,34 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+~~~
+
+### Text 2617055b4a
+
+Of @emnapi/runtime 1.11.3
+
+~~~text
+MIT License
+
+Copyright (c) 2021-present Toyobayashi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~
 
 ### Text a8cda4cf0a
@@ -916,7 +946,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Text d2439f4733
 
-Of @img/sharp-linux-x64 0.35.6, sharp 0.35.6
+Of @img/sharp-linux-x64 0.35.6, @img/sharp-wasm32 0.35.6, sharp 0.35.6
 
 ~~~text
 Apache License
@@ -4417,6 +4447,24 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER I
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~
 
+### Text 354e5a0ede
+
+Of @tokenizer/token 0.3.0
+
+~~~text
+## Licence
+
+(The MIT License)
+
+Copyright (c) 2020 Borewit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
+
 ### Text 1f17794ed0
 
 Of @types/cors 2.8.19, @types/d3 7.4.3, @types/d3-array 3.2.2, @types/d3-axis 3.0.6, @types/d3-brush 3.0.6, @types/d3-chord 3.0.6, @types/d3-color 3.1.3, @types/d3-contour 3.0.6, @types/d3-delaunay 6.0.4, @types/d3-dispatch 3.0.7, @types/d3-drag 3.0.7, @types/d3-dsv 3.0.7, @types/d3-ease 3.0.2, @types/d3-fetch 3.0.7, @types/d3-force 3.0.10, @types/d3-format 3.0.4, @types/d3-geo 3.1.0, @types/d3-hierarchy 3.1.7, @types/d3-interpolate 3.0.4, @types/d3-path 3.1.1, @types/d3-polygon 3.0.2, @types/d3-quadtree 3.0.6, @types/d3-random 3.0.3, @types/d3-scale 4.0.9, @types/d3-scale-chromatic 3.1.0, @types/d3-selection 3.0.11, @types/d3-shape 3.1.7, @types/d3-time 3.0.4, @types/d3-time-format 4.0.3, @types/d3-timer 3.0.2, @types/d3-transition 3.0.9, @types/d3-zoom 3.0.8, @types/geojson 7946.0.16, @types/hammerjs 2.0.46, @types/hoist-non-react-statics 3.3.7, @types/luxon 3.7.6, @types/node 20.19.43, @types/parse-json 4.0.2, @types/react-transition-group 4.4.12, @types/use-sync-external-store 0.0.6, @types/validator 13.15.3, @types/webidl-conversions 7.0.3, @types/whatwg-url 13.0.0, @types/ws 8.18.1
@@ -6364,6 +6412,37 @@ Of cookie-parser 1.4.7
 
 Copyright (c) 2014 TJ Holowaychuk <tj@vision-media.ca>
 Copyright (c) 2015 Douglas Christopher Wilson <doug@somethingdoug.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
+
+### Text 2a5628ec80
+
+Of cookie-signature 1.0.6, cookie-signature 1.0.7
+
+~~~text
+## License
+
+(The MIT License)
+
+Copyright (c) 2012 LearnBoost &lt;tj@learnboost.com&gt;
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -8985,6 +9064,36 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+~~~
+
+### Text ce22d78fcb
+
+Of isarray 1.0.0
+
+~~~text
+## License
+
+(MIT)
+
+Copyright (c) 2013 Julian Gruber &lt;julian@juliangruber.com&gt;
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~
 
 ### Text c850520557
@@ -13951,6 +14060,52 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+~~~
+
+### Text 0dea3bd793
+
+Of pg-types 2.2.0
+
+~~~text
+## license
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Brian M. Carlson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+~~~
+
+### Text 5a15ea07ca
+
+Of pgpass 1.0.5
+
+~~~text
+## License
+
+Copyright (c) 2013-2016 Hannes Hörl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~
 
 ### Text 732f702af0
